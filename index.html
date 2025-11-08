@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รักมั้ยครับ?</title>
+  <style>
+    body {
+      font-family: "Noto Sans Thai", sans-serif;
+      background: linear-gradient(135deg, #ffe6eb, #ffcfe1);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    /* ทำรูปเป็นวงกลมตรงกลาง */
+    .circle-img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      /* ทำให้เป็นวงกลม */
+      border: 4px solid #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #d6336c;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    #yes {
+      background-color: #ff4f8b;
+      color: white;
+      font-weight: bold;
+    }
+
+    #no {
+      background-color: #fff;
+      color: #d6336c;
+      border: 2px solid #d6336c;
+    }
+
+    #message {
+      margin-top: 25px;
+      font-size: 1.3rem;
+      color: #d6336c;
+      font-weight: bold;
+      display: none;
+    }
+
+    @media (max-width: 400px) {
+      .circle-img {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <img src="https://i.postimg.cc/8PjBVg09/IMG-4901-Original.jpg" alt="รูปแฟน" class="circle-img">
+
+  <h1>ดีกันน้าไอ้อ้วนน </h1>
+
+  <div class="buttons">
+    <button id="yes">ดีค่ะ 💖</button>
+    <button id="no">ไม่ดีเว้ย 😢</button>
+  </div>
+
+  <div id="message">อุ้ย! หายงอนละหรอว้าวรักรึป่าวๆ 💞</div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const msg = document.getElementById("message");
+    let noCount = 0;
+    let yesSize = 1;
+    noBtn.addEventListener("click", () => {
+      noCount++;
+      yesSize += 0.3;
+      yesBtn.style.transform = `scale(${yesSize})`;
+      if (noCount >= 4) {
+        noBtn.style.display = "none";
+      } else {
+        noBtn.textContent = ["ไม่หายงอนจริงๆหรอ 😢", "คงจะไปรักมันล่ะสิ?", "ยังอีก?", "ไปรักมันเลยงั้น "][noCount - 1];
+      }
+    });
+    yesBtn.addEventListener("click", () => {
+      document.querySelector(".buttons").style.display = "none";
+      msg.style.display = "block";
+    });
+  </script>
+
+</body>
+
+</html>
